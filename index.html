@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apoyo y Acompañamiento Integral | Mariví Cabrera Moroño</title>
+  <meta name="description" content="Servicio independiente de apoyo y acompañamiento a domicilio en Valencia, Torrent y Paterna. Cotiza por WhatsApp o email." />
+
+  <!-- FAVICONS -->
+  <link rel="icon" href="/assets/iconos/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/iconos/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/iconos/icon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/iconos/icon-180x180.png">
+  <meta name="theme-color" content="#2f4f4f">
+
+  <style>
+    :root{
+      --ink:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --accent:#2f4f4f;
+      --accent2:#1f2937;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(47,79,79,.10), transparent 55%),
+        radial-gradient(900px 450px at 90% 0%, rgba(15,23,42,.08), transparent 50%),
+        var(--bg);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 56px}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(248,250,252,.86);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width:1100px; margin:0 auto; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; min-width:260px;
+    }
+    /* Logo en barra superior (más grande que antes) */
+    .brand img{
+      width:64px; height:64px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      object-fit:contain;
+      padding:6px;
+    }
+    .brand strong{display:block; font-size:13px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    nav{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+    nav a{
+      text-decoration:none;
+      font-size:13px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      color:var(--ink);
+    }
+    nav a:hover{border-color:#cbd5e1}
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .section{padding:18px 20px}
+    h1{margin:0 0 8px; font-size:32px; letter-spacing:-.02em}
+    h2{margin:0 0 10px; font-size:16px}
+    .muted{color:var(--muted)}
+    .tagline{font-style:italic; color:#6b7280; margin-top:4px}
+
+    /* Logo protagonista (HERO) */
+    .heroLogoWrap{
+      display:flex;
+      justify-content:center;
+      margin:6px 0 12px;
+    }
+    .heroLogo{
+      width:420px;
+      max-width:100%;
+      height:auto;
+      object-fit:contain;
+      filter: drop-shadow(0 10px 18px rgba(2,6,23,.14));
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:18px 28px;
+    }
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:12px 0 0}
+    .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      display:inline-flex; gap:8px; align-items:center;
+    }
+
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      transition:transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:#cbd5e1; box-shadow:0 12px 30px rgba(2,6,23,.10)}
+    .btn.primary{
+      background:linear-gradient(180deg, rgba(47,79,79,.98), rgba(47,79,79,.86));
+      color:#fff; border-color: rgba(47,79,79,.8);
+    }
+
+    /* Photo */
+    .photoWrapMulti{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+      align-items:center;
+      justify-content:center;
+      height:100%;
+    }
+
+    .photoMain{
+      width:100%;
+      max-width:390px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      object-fit:cover;
+      box-shadow: 0 14px 28px rgba(2,6,23,.12);
+     }
+
+    .photoSecondary{
+      width:86%;
+      max-width:320px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      object-fit:cover;
+      box-shadow: 0 12px 26px rgba(2,6,23,.10);
+      background:#fff;
+      padding:6px;
+      opacity:0.90;
+     }
+    
+    .photo{
+      width:100%;
+      max-width:340px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      object-fit:cover;
+      box-shadow: 0 10px 24px rgba(2,6,23,.10);
+      background:#fff;
+    }
+
+    /* Services */
+    .services{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .svc{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+    }
+    .svc strong{display:block; font-size:14px; margin-bottom:6px}
+    .svc p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Social */
+    .social{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .iconBtn{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:800;
+      font-size:13px;
+      color:var(--ink);
+    }
+    .icon{
+      width:28px; height:28px; border-radius:999px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid var(--line);
+      background:#f8fafc;
+      font-weight:900;
+    }
+
+    /* Quote section */
+    .quoteBox{
+      border-left:6px solid var(--accent);
+      background: linear-gradient(180deg, rgba(47,79,79,.06), rgba(47,79,79,.02));
+      padding:12px 12px;
+      border-radius:14px;
+      color:var(--muted);
+      margin-top:12px;
+    }
+
+    /* Form */
+    .formGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+    label{display:block; font-weight:800; font-size:13px; margin-bottom:6px}
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      font:inherit;
+      background:#fff;
+    }
+    textarea{resize:vertical}
+    .legal{font-size:11px; color:#6b7280; margin-top:10px}
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:0 6px;
+    }
+
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr;}
+      .services{grid-template-columns:1fr;}
+      nav{justify-content:flex-start}
+      .brand{min-width:auto}
+      .brand img{width:56px;height:56px}
+      .heroLogo{width:190px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky menu -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/assets/logo-mary.png" alt="Logo" />
+        <div>
+          <strong>Apoyo y Acompañamiento Integral</strong>
+          <span>Valencia · Torrent · Paterna</span>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#historia">Mi historia</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section id="inicio" class="grid">
+      <div class="card section">
+
+        <!-- LOGO GRANDE (marca principal) -->
+        <div class="heroLogoWrap">
+          <img class="heroLogo" src="/assets/logo-mary.png" alt="Apoyo y Acompañamiento Integral" />
+        </div>
+
+        <h1>Apoyo y Acompañamiento Integral</h1>
+        <div class="tagline">Cerca de ti, cuando más lo necesitas</div>
+
+        <ul class="chips">
+          <li class="chip">📍 Paterna · Torrent · Valencia Centro</li>
+          <li class="chip">💬 WhatsApp: <a href="https://wa.me/34641042380" target="_blank" rel="noopener" style="text-decoration:none">+34 641 04 23 80</a></li>
+          <li class="chip">✉️ <a href="mailto:servicioindependienteintegral@gmail.com" style="text-decoration:none">servicioindependienteintegral@gmail.com</a></li>
+        </ul>
+
+        <div class="quoteBox">
+          Servicio independiente de apoyo y acompañamiento a domicilio, con trato humano, cercano y profesional.
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="https://wa.me/34641042380?text=Hola%20Mariv%C3%AD%2C%20quiero%20cotizar%20un%20servicio%20de%20Apoyo%20y%20Acompa%C3%B1amiento%20Integral.%20%C2%BFMe%20puedes%20orientar%3F" target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>
+          <a class="btn" href="#cotizar">🧾 Cotizar aquí</a>
+          <a class="btn" href="mailto:servicioindependienteintegral@gmail.com?subject=Cotizaci%C3%B3n%20-%20Apoyo%20y%20Acompa%C3%B1amiento%20Integral&body=Hola%20Mariv%C3%AD%2C%0D%0A%0D%0ANombre%3A%0D%0AZona%3A%0D%0AServicio%3A%0D%0AFrecuencia%3A%0D%0ADetalles%3A%0D%0A" >✉️ Cotizar por Email</a>
+        </div>
+
+        <div class="social" id="contacto" style="margin-top:14px">
+          <a class="iconBtn" href="https://www.facebook.com/profile.php?id=61586522135005" target="_blank" rel="noopener"><span class="icon">f</span> Facebook</a>
+          <a class="iconBtn" href="https://www.instagram.com/apoyo_acompanamiento_integral/" target="_blank" rel="noopener"><span class="icon">ig</span> Instagram</a>
+          <a class="iconBtn" href="https://www.tiktok.com/@apoyoacompanamientoint?lang=en" target="_blank" rel="noopener"><span class="icon">tt</span> TikTok</a>
+          <a class="iconBtn" href="https://wa.me/34641042380" target="_blank" rel="noopener"><span class="icon">wa</span> WhatsApp</a>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="photoWrapMulti">
+
+    	  <img class="photoMain"
+           src="/assets/marivi-hero.jpg"
+           alt="Mariví Cabrera Moroño" />
+
+    	  <img class="photoSecondary"
+           src="/assets/foto-cuidados.png"
+           alt="Servicios de apoyo y acompañamiento" />
+
+         </div>
+      </aside>
+
+    </section>
+
+    <!-- MI HISTORIA -->
+    <section id="historia" class="card section" style="margin-top:18px">
+      <h2>Mi historia</h2>
+      <p class="muted" style="margin:0">
+        Soy <strong>Doctora en Pediatría</strong>, con más de <strong>20 años de experiencia profesional</strong> ejercida en Cuba, donde acompañé a niños y familias con vocación, responsabilidad y compromiso humano.
+        <br><br>
+        Gracias a mis <strong>abuelos españoles</strong>, hoy vivo en Valencia junto a mi familia. Llegar a esta ciudad ha sido una experiencia muy especial; es imposible no enamorarse de Valencia. Las raíces no mienten.
+        <br><br>
+        Actualmente <strong>no ejerzo como médica en España</strong>. Sin embargo, mi vocación de servicio continúa viva. Por eso nace esta iniciativa de <strong>apoyo y acompañamiento integral</strong>, para ayudar a personas y familias con cercanía, respeto y responsabilidad.
+      </p>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="card section" style="margin-top:18px">
+      <h2>Servicios</h2>
+      <div class="services">
+        <div class="svc">
+          <strong>👵 Acompañamiento a personas mayores</strong>
+          <p>Acompañamiento a citas, recados, gestiones y compañía en el hogar.</p>
+        </div>
+        <div class="svc">
+          <strong>🏡 Apoyo en el hogar</strong>
+          <p>Organización del hogar, orden de espacios y apoyo doméstico ligero.</p>
+        </div>
+        <div class="svc">
+          <strong>👶 Apoyo a familias y niños</strong>
+          <p>Apoyo con tareas, acompañamiento a actividades y organización familiar.</p>
+        </div>
+        <div class="svc">
+          <strong>🧾 Gestiones y trámites básicos</strong>
+          <p>Ayuda con citas online, internet y trámites no complejos.</p>
+        </div>
+        <div class="svc">
+          <strong>💻 Ayuda con móvil e informática básica</strong>
+          <p>Apoyo con WhatsApp, correo, citas online y uso básico del móvil.</p>
+        </div>
+        <div class="svc">
+          <strong>🤝 Servicio flexible</strong>
+          <p>Por horas, semanal, mensual o por paquetes, según tu necesidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COTIZAR -->
+    <section id="cotizar" class="card section" style="margin-top:18px">
+      <h2>Cotizar sin compromiso</h2>
+      <p class="muted" style="margin:0">
+        Completa estos datos y envíalos por WhatsApp o por Email. Te responderemos con una propuesta orientativa según zona, servicio y frecuencia.
+      </p>
+
+      <div class="formGrid">
+        <div>
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" type="text" placeholder="Ej. Ana" />
+        </div>
+
+        <div>
+          <label for="zona">Zona</label>
+          <select id="zona">
+            <option value="Valencia Centro">Valencia Centro</option>
+            <option value="Paterna">Paterna</option>
+            <option value="Torrent">Torrent</option>
+            <option value="Otra">Otra</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="servicio">Servicio</label>
+          <select id="servicio">
+            <option value="Acompañamiento a personas mayores">Acompañamiento a personas mayores</option>
+            <option value="Apoyo en el hogar (orden/organización)">Apoyo en el hogar (orden/organización)</option>
+            <option value="Apoyo a familias y niños">Apoyo a familias y niños</option>
+            <option value="Gestiones y trámites básicos / internet">Gestiones y trámites básicos / internet</option>
+            <option value="Ayuda con móvil / informática básica">Ayuda con móvil / informática básica</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="frecuencia">Frecuencia</label>
+          <select id="frecuencia">
+            <option value="Por horas">Por horas</option>
+            <option value="1 vez por semana">1 vez por semana</option>
+            <option value="Varias veces por semana">Varias veces por semana</option>
+            <option value="Mensual">Mensual</option>
+            <option value="Paquete">Paquete</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <label for="detalles">Detalles</label>
+        <textarea id="detalles" rows="4" placeholder="Ej. Acompañamiento a cita médica los martes por la mañana..."></textarea>
+      </div>
+
+      <div class="ctaRow" style="margin-top:12px">
+        <button class="btn primary" type="button" onclick="enviarWhatsApp()">💬 Enviar por WhatsApp</button>
+        <button class="btn" type="button" onclick="enviarEmail()">✉️ Enviar por Email</button>
+        <a class="btn" href="tel:+34641042380">📞 Llamar</a>
+      </div>
+
+      <div class="legal">
+        Servicio independiente de apoyo y acompañamiento no sanitario, prestado dentro del marco legal vigente.
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Mariví Cabrera Moroño</div>
+      <div>
+        <a href="https://wa.me/34641042380" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
+        · <a href="mailto:servicioindependienteintegral@gmail.com" style="text-decoration:none">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function buildMessage(){
+      const nombre = (document.getElementById('nombre').value || '').trim();
+      const zona = document.getElementById('zona').value;
+      const servicio = document.getElementById('servicio').value;
+      const frecuencia = document.getElementById('frecuencia').value;
+      const detalles = (document.getElementById('detalles').value || '').trim();
+
+      const lines = [
+        "Hola Mariví, quiero cotizar un servicio de Apoyo y Acompañamiento Integral.",
+        nombre ? `Nombre: ${nombre}` : null,
+        `Zona: ${zona}`,
+        `Servicio: ${servicio}`,
+        `Frecuencia: ${frecuencia}`,
+        detalles ? `Detalles: ${detalles}` : null
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    function enviarWhatsApp(){
+      const text = encodeURIComponent(buildMessage());
+      const url = `https://wa.me/34641042380?text=${text}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function enviarEmail(){
+      const subject = encodeURIComponent("Cotización - Apoyo y Acompañamiento Integral");
+      const body = encodeURIComponent(buildMessage());
+      const url = `mailto:servicioindependienteintegral@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
